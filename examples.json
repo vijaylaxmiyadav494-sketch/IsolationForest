@@ -1,0 +1,8 @@
+[
+  {"id": "blobs_outliers", "file": "blobs_outliers.csv", "title": "Clusters + outliers",
+   "description": "500 points in 2-D: two dense clusters and 20 scattered outliers (4%). Start here."},
+  {"id": "transactions", "file": "transactions.csv", "title": "Card transactions (fraud)",
+   "description": "1,000 transactions, 3% fraud: large amounts at night, far from home. Has a text column that is skipped."},
+  {"id": "sensor_readings", "file": "sensor_readings.csv", "title": "Factory sensors",
+   "description": "800 readings: vibration spikes, a temperature excursion and pressure drops; 8 missing values are imputed."}
+]

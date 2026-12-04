@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isolation Forest Anomaly Explorer</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <header>
+    <h1>Isolation Forest Anomaly Explorer</h1>
+    <p class="sub">Pick an example or upload a CSV, then move the sliders: results update live.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section>
+        <h2>1 · Data</h2>
+        <div id="examples" class="chips" aria-label="Example datasets"></div>
+        <label class="drop" id="drop">
+          <span>Drop a CSV here or click to upload</span>
+          <input type="file" id="file" accept=".csv,text/csv">
+        </label>
+        <p id="dataset-info" class="note"></p>
+      </section>
+
+      <section id="feature-section" hidden>
+        <h2>2 · Columns</h2>
+        <p class="note">Columns the model uses:</p>
+        <div id="features" class="features"></div>
+        <label class="field">X axis <select id="x"></select></label>
+        <label class="field">Y axis <select id="y"></select></label>
+      </section>
+
+      <section id="param-section" hidden>
+        <h2>3 · Model</h2>
+        <div class="field">
+          <label for="contamination">contamination <output id="cont-out">5.0%</output></label>
+          <input type="range" id="contamination" min="0.005" max="0.3" step="0.005" value="0.05">
+          <label class="inline"><input type="checkbox" id="auto"> auto (let scikit-learn choose)</label>
+          <p class="note">Expected share of anomalies. It moves the score cut-off; it does not change the scores.</p>
+        </div>
+        <div class="field">
+          <label for="n-estimators">n_estimators <output id="trees-out">100</output></label>
+          <input type="range" id="n-estimators" min="5" max="500" step="5" value="100">
+          <p class="note">Number of random trees. More trees give steadier scores; gains flatten after ~100.</p>
+        </div>
+        <label class="inline"><input type="checkbox" id="shade"> Shade normal points by score</label>
+      </section>
+    </aside>
+
+    <section class="results">
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="cards" class="cards"></div>
+      <div id="scatter" class="plot tall"></div>
+      <div class="two">
+        <div id="hist" class="plot"></div>
+        <div id="top-panel" hidden>
+          <h2>Most anomalous rows</h2>
+          <table id="top"></table>
+          <p class="note">"Driver" is the column that deviates most from its median (robust z-score).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+:root { --bg:#fff; --card:#f6f7f9; --fg:#1a1a1a; --muted:#6b7280; --line:#e2e5ea; --accent:#2563eb;
+        --normal:#3b82f6; --anomaly:#dc2626; --bad:#b91c1c; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111418; --card:#1a1e24; --fg:#e8eaed; --muted:#9aa0a6; --line:#2c323a; --accent:#60a5fa;
+          --normal:#60a5fa; --anomaly:#f87171; --bad:#f87171; }
+}
+* { box-sizing:border-box }
+body { margin:0 auto; padding:20px 24px 40px; max-width:1300px; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui,sans-serif }
+h1 { font-size:22px; margin:0 } h2 { font-size:14px; margin:0 0 8px }
+.sub { margin:2px 0 18px; color:var(--muted) }
+.layout { display:grid; grid-template-columns:300px 1fr; gap:20px; align-items:start }
+@media (max-width:900px) { .layout { grid-template-columns:1fr } }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; display:grid; gap:18px }
+.note { margin:6px 0 0; font-size:12px; color:var(--muted) }
+.chips { display:flex; flex-direction:column; gap:6px; margin-bottom:10px }
+.chip { text-align:left; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:transparent; color:inherit; cursor:pointer }
+.chip small { display:block; color:var(--muted); font-size:11px }
+.chip.active { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.drop { display:block; padding:14px; border:1.5px dashed var(--line); border-radius:8px; text-align:center; color:var(--muted); cursor:pointer }
+.drop.over { border-color:var(--accent); color:var(--accent) }
+.drop input { display:none }
+.features { display:grid; gap:2px; max-height:150px; overflow:auto; margin-bottom:8px }
+.field { display:grid; gap:4px; margin-bottom:12px } .field > label:first-child { display:flex; justify-content:space-between }
+.inline { display:flex; gap:6px; align-items:center; font-size:13px }
+select { padding:5px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:6px }
+input[type=range] { width:100% } output { font-weight:600; color:var(--accent) }
+#status { min-height:22px; color:var(--muted); margin-bottom:6px } #status.error { color:var(--bad) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:12px }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px }
+.card b { display:block; font-size:20px } .card span { font-size:12px; color:var(--muted) }
+.card.anomaly b { color:var(--anomaly) }
+.plot { min-height:300px } .plot.tall { min-height:480px }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px } @media (max-width:900px) { .two { grid-template-columns:1fr } }
+table { width:100%; border-collapse:collapse; font-size:13px } th,td { padding:5px 8px; border-bottom:1px solid var(--line); text-align:right }
+th:first-child,td:first-child { text-align:left } th { color:var(--muted); font-weight:600; font-size:12px }
+td.flag { color:var(--anomaly); font-weight:600 }
